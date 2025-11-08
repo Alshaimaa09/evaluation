@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>❓ اختبار مقدمة البرمجة</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      color: white;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .question-box {
+      background: rgba(255,255,255,0.15);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      width: 60%;
+      animation: fadeIn 0.5s ease;
+    }
+    .option {
+      background: #fff;
+      color: black;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin: 10px;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .option:hover {
+      background: #ffcc00;
+    }
+    #feedback {
+      font-size: 20px;
+      margin-top: 20px;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="question-box">
+    <h1 id="questionText">جاري انتظار بدء اللعبة...</h1>
+    <div id="options"></div>
+    <div id="feedback"></div>
+  </div>
+
+  <script>
+    let questions = [
+      {
+        q: "البرمجة هي مجموعة أوامر وتعليمات لإنشاء برنامج ينفذ مهام محددة.",
+        options: ["صح ✅", "خطأ ❌"],
+        answer: 0
+      },
+      {
+        q: "من مزايا لغة بايثون أنها صعبة التعلم.",
+        options: ["صح ✅", "خطأ ❌"],
+        answer: 1
+      },
+      {
+        q: "من استخدامات البرمجة: إنشاء صفحات ويب وألعاب وحل واجبات.",
+        options: ["صح ✅", "خطأ ❌"],
+        answer: 0
+      }
+    ];
+
+    let current = 0;
+
+    function loadQuestion() {
+      if (current >= questions.length) {
+        document.getElementById("questionText").innerText = "🎉 انتهى الاختبار!";
+        document.getElementById("options").innerHTML = "";
+        return;
+      }
+
+      const q = questions[current];
+      document.getElementById("questionText").innerText = q.q;
+      document.getElementById("options").innerHTML = q.options.map((opt, i) =>
+        `<div class='option' onclick='checkAnswer(${i})'>${opt}</div>`
+      ).join('');
+      document.getElementById("feedback").innerText = "";
+    }
+
+    function checkAnswer(i) {
+      const q = questions[current];
+      if (i === q.answer) {
+        document.getElementById("feedback").innerText = "إجابة صحيحة 🌟";
+      } else {
+        document.getElementById("feedback").innerText = "إجابة خاطئة ❌";
+      }
+      current++;
+      setTimeout(loadQuestion, 1500);
+    }
+
+    // نبدأ اللعبة فقط إذا المعلمة بدأت من teacher.html
+    const checkStart = setInterval(() => {
+      if (localStorage.getItem("gameStarted") === "true") {
+        clearInterval(checkStart);
+        loadQuestion();
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>

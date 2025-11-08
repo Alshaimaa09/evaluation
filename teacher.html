@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>🎓 لوحة تحكم المعلمة</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      color: white;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      width: 400px;
+    }
+    button {
+      background-color: #ffeb3b;
+      border: none;
+      color: black;
+      padding: 15px 30px;
+      border-radius: 15px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #fff176;
+      transform: scale(1.05);
+    }
+    #playerList {
+      text-align: left;
+      margin-top: 20px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🎓 لوحة تحكم المعلمة</h1>
+    <p>الطالبات المنضمّات:</p>
+    <div id="playerList">لا يوجد لاعبات بعد...</div>
+    <button onclick="startGame()">ابدئي اللعبة 🚀</button>
+  </div>
+
+  <script>
+    let players = JSON.parse(localStorage.getItem("players")) || [];
+
+    function updateList() {
+      const list = document.getElementById("playerList");
+      if (players.length === 0) {
+        list.innerHTML = "لا يوجد لاعبات بعد...";
+      } else {
+        list.innerHTML = "<ul>" + players.map(p => `<li>${p}</li>`).join('') + "</ul>";
+      }
+    }
+
+    function startGame() {
+      alert("اللعبة بدأت الآن! 🎮");
+      localStorage.setItem("gameStarted", "true");
+      window.location.href = "quiz.html";
+    }
+
+    updateList();
+  </script>
+
+</body>
+</html>
